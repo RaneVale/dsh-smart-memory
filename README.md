@@ -1,32 +1,72 @@
 # dsh Smart Memory
 
+**dsh Smart Memory** 是面向 DeepSeek Harness（DSH）的成长型长期记忆与自我进化 host 插件：五轨记忆、技能进化、四轨待办、COI 调度、会话广播 / 搜索 / 评审、提示词、便签、同步、无限画板、书签与全套设置页，15 项功能全部默认开启、可逐个关闭。
+
+```bash
+dsh plugin --profile <your-profile> add github:RaneVale/dsh-smart-memory
+```
+
 `dsh Smart Memory` 是 `EscapeKarma/dsh-memory-evolve`（上游 `csyangwen/dsh-memory-evolve`）的**完整功能复刻**与品牌化版本：技术标识统一为 `dsh-smart-memory`，显示名称为 `dsh Smart Memory`，面向 **DeepSeek Harness（DSH）0.3.0-rc.1 及以上版本**。
 
-- npm 包名 / 插件 ID / 仓库名：`dsh-smart-memory`
-- 当前版本：`V1.0.1`（`package.json` 中为 `1.0.1`）
+- 显示名称：`dsh Smart Memory`；npm 包名 / 插件 ID / GitHub 仓库名：`dsh-smart-memory`
+- 当前版本：`V1.0.2`（`package.json` 中为 `1.0.2`）
 - 兼容：`engines.dsh: >=0.3.0-rc.1`，Node.js >= 20
 - 形态：DSH Host bundle + Web client bundle（`lib/client.js`），`dsh.bundle.patch` → `cordis.patch.yml`，`dsh plugin add` 后 host 自动注册，**无需手动 insert**
 - 依赖：宿主侧仅 Node.js 内置模块，浏览器侧仅 DSH 提供模块；**零运行时依赖**（`esbuild` 仅作 devDependency 用于构建 `lib/client.js`）
 - 不修改 DSH 核心代码，不把 token、密钥、本地绝对路径或真实记忆数据提交进仓库
 
+> Compatible with: dsh >=0.3.0-rc.1
+>
+> Install: `dsh plugin --profile <your-profile> add github:RaneVale/dsh-smart-memory`
+
 ## 安装
 
-仓库已公开（public），任何人都可以直接下载或克隆安装，无需 GitHub 认证。
+仓库已公开（public），任何人都可以直接下载、克隆或在插件市场中搜索安装，无需 GitHub 认证。
 
 ```bash
-# 方式一：直接从公开仓库安装
+# 方式一：从插件市场（GitHub 源）直接安装
 dsh plugin --profile <your-profile> add github:RaneVale/dsh-smart-memory
 
-# 方式二：下载源码压缩包（V1.0.1）后本地安装
+# 方式二：下载源码压缩包（V1.0.2）后本地安装
 curl -L -o dsh-smart-memory.zip \
-  https://github.com/RaneVale/dsh-smart-memory/archive/refs/tags/V1.0.1.zip
-unzip dsh-smart-memory.zip && mv dsh-smart-memory-1.0.1 dsh-smart-memory
+  https://github.com/RaneVale/dsh-smart-memory/archive/refs/tags/V1.0.2.zip
+unzip dsh-smart-memory.zip && mv dsh-smart-memory-* dsh-smart-memory
 dsh plugin --profile <your-profile> add ./dsh-smart-memory
 
 # 方式三：克隆后本地安装
 git clone https://github.com/RaneVale/dsh-smart-memory.git
 dsh plugin --profile <your-profile> add ./dsh-smart-memory
 ```
+
+### 在 DSH 插件市场中搜索并安装
+
+本仓库带有 GitHub topic `dsh-plugin`，并自带一份官方 format 1 索引（[`market/index.json`](./market/index.json)），因此两条市场路径都可直接搜到并一键安装：
+
+**A. 官方「Custom plugin indexes」Discover（推荐）**
+
+1. 打开 DSH Web UI → **Plugins** → 在 **Experimental plugins** 中开启 **Custom plugin indexes**（开启后 Plugins 页出现 **Discover** 标签）。
+2. 进入 **Discover** → **Add index source**，填入本插件的索引地址（任一）：
+   - `https://cdn.jsdelivr.net/gh/RaneVale/dsh-smart-memory@main/market/index.json`
+   - `https://raw.githubusercontent.com/RaneVale/dsh-smart-memory/main/market/index.json`
+3. 在 Discover 搜索 `dsh Smart Memory`（或 `smart memory`、`memory`），打开卡片 → **Install** → 确认版本与来源（Git 仓库 + 固定 commit）→ 自动完成 `dsh plugin add`。
+
+**B. 社区插件市场插件（自动收录 `dsh-plugin` topic）**
+
+安装任一带市场界面的插件后，在设置页的市场中搜索 `dsh Smart Memory` 即可一键安装（CI 定时扫描 topic，新仓库最长约 2 小时进入索引）：
+
+```bash
+# 二选一安装市场本体（以 web profile 为例）
+dsh plugin --profile web add github:bradeGithub/DSH-Plugins-Marketplace
+dsh plugin --profile web add github:AwesomeHou/dsh-plugin-marketplace
+```
+
+**C. 目录站点**
+
+仓库已同步收录到 `deepseekplugin.org` 等目录站，可在其站内搜索 `dsh Smart Memory` 或直接访问 `https://deepseekplugin.org/plugins/RaneVale/dsh-smart-memory`。
+
+> **npm 说明**：npm 上的 `dsh-smart-memory` 包名已被第三方作者占用（非本项目），因此本项目**不发布 npm 包**，市场与目录统一使用 GitHub 源（索引中为固定 commit 的 `git` 源）。仓库已提交预构建的 `lib/client.js`，从 Git 源安装**不需要** `allowBuilds` 构建许可，装完即用。
+>
+> 若后续需要 npm 安装形态，可改用作用域包名（例如 `@ranevale/dsh-smart-memory`）发布——但这需要改动 `package.json` 的 `name` 与 `cordis.patch.yml` 引用，属于破坏性改名，未默认执行。
 
 `dsh plugin add` 会自动应用包内 `cordis.patch.yml`（插入 `id: dsh-smart-memory`、`name: 'dsh-smart-memory'` 一行）并按 `dsh.client` 清单加载 `lib/client.js`。重启该 profile 后即可在 Web UI「设置 → dsh Smart Memory」看到配置与功能开关。
 
@@ -131,7 +171,7 @@ npm run check && npm test
 {
   "format": "dsh-smart-memory-export",
   "pluginId": "dsh-smart-memory",
-  "version": "V1.0.1",
+  "version": "V1.0.2",
   "exportedAt": "2026-12-25T10:00:00.000Z",
   "files": { "MEMORY.md": "...", "USER.md": "...", "index.md": "..." }
 }
@@ -155,6 +195,7 @@ npm run check && npm test
 
 ### 版本记录
 
+- **`V1.0.2`**：发布到 DSH 插件市场。仓库补齐 `dsh-plugin` 等 GitHub topics 与市场化描述；新增官方 format 1 市场索引 [`market/index.json`](./market/index.json)（`npm run validate:market` 用官方校验器验证）与内联 SVG 图标，可加入官方 Discover；README 增加市场搜索/安装章节与 `Compatible with` 声明。功能无变化。
 - **`V1.0.1`**：修复统一功能开关不生效。`features.<开关> = false` 现在会在启动时与运行时都写入对应模块的底层开关（工具注销、路由移除、后台任务停止），15 个开关全部生效；同时修复 `memory_refresh` 提示文案里版本号重复 `VV1.0.0` 的问题。
 - **`V1.0.0`**：首个公开版本，复刻 `EscapeKarma/dsh-memory-evolve` 全部 15 项功能，全部默认开启，新增设置页统一功能开关、`memory` 工具扩展动作（`merge` / `recall` / `export` / `import` / `unarchive` / `markSuperseded` / 敏感词拦截 + `force`）与「临时信息」便签。
 

@@ -1,5 +1,5 @@
 /**
- * dsh Smart Memory (dsh-smart-memory) V1.0.1 — acceptance smoke tests.
+ * dsh Smart Memory (dsh-smart-memory) V1.0.2 — acceptance smoke tests.
  * Covers bundle contract, 15 default-ON feature switches, unified switch
  * projection, memory tool extensions, security guards, and client bundle.
  */
@@ -15,11 +15,11 @@ import { checkSensitive } from '../lib/memory-extra.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
-describe('dsh Smart Memory V1.0.1 acceptance', () => {
+describe('dsh Smart Memory V1.0.2 acceptance', () => {
   it('declares the bundle contract, version, client bundle and rebranded identifiers', () => {
     const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
     assert.equal(pkg.name, 'dsh-smart-memory');
-    assert.equal(pkg.version, '1.0.1');
+    assert.equal(pkg.version, '1.0.2');
     assert.equal(pkg.displayName, 'dsh Smart Memory');
     assert.equal(pkg.dsh.bundle.patch, './cordis.patch.yml');
     assert.equal(pkg.dsh.client.platform, 'web');

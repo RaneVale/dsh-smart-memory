@@ -1,4 +1,4 @@
-# dsh Smart Memory (dsh-smart-memory) V1.0.0
+# dsh Smart Memory (dsh-smart-memory) V1.0.2
 # Bundle patch: installs one Loader row into the profile's plugin roster.
 # The browser half rides package.json `dsh.client` (DSH loads lib/client.js);
 # `dsh plugin add` applies this patch automatically — do NOT insert it manually.

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="dsh Smart Memory">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4d6bfe"/>
+      <stop offset="1" stop-color="#7b4dff"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#g)"/>
+  <g fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 44c0-7 6-12 14-12h20c8 0 14 5 14 12v20c0 7-6 12-14 12H54c-8 0-14-5-14-12z"/>
+    <path d="M40 62h-8M96 62h8M64 32v-8M56 76v10M72 76v10"/>
+    <path d="M56 52h8M64 60h8M56 68h8"/>
+  </g>
+  <circle cx="96" cy="96" r="14" fill="#ffffff"/>
+  <path d="M90 96l4.5 4.5L103 91" fill="none" stroke="#4d6bfe" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
