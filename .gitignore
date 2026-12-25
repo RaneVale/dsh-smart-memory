@@ -1,0 +1,40 @@
+node_modules/
+.pnpm-store/
+dist/
+build/
+docs-local/
+.dsh/
+.dsh-source/
+tmp/
+lib.bak-*/
+
+# Local memory data, exports, backups and runtime state
+memories/
+**/memories/
+*.export.json
+.dsh-smart-memory-backups/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Secrets and local env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+credentials.json
+token.json
+secrets.json
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.tmp

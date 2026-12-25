@@ -1,0 +1,78 @@
+{
+  "name": "dsh-smart-memory",
+  "version": "1.0.0",
+  "displayName": "dsh Smart Memory",
+  "description": "dsh Smart Memory: full-featured long-term memory and self-evolution host plugin for DeepSeek Harness (five memory tracks, skills, todos, COI dispatch, broadcast, session search, prompts, scratch, sync, canvas, bookmarks, advisor, settings UI). Zero runtime dependencies.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node --check lib/index.js && node --check lib/client.js && node --check lib/api.js && node --check lib/http-guard.js",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "license": "MIT",
+  "author": {
+    "name": "RaneVale",
+    "url": "https://github.com/RaneVale"
+  },
+  "contributors": [
+    {
+      "name": "csyangwen (original author of dsh-memory-evolve)",
+      "url": "https://github.com/csyangwen/dsh-memory-evolve"
+    },
+    {
+      "name": "EscapeKarma (community maintainer of the reference fork)",
+      "url": "https://github.com/EscapeKarma/dsh-memory-evolve"
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RaneVale/dsh-smart-memory.git"
+  },
+  "homepage": "https://github.com/RaneVale/dsh-smart-memory#readme",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "dsh-bundle",
+    "deepseek-harness",
+    "memory",
+    "long-term-memory",
+    "skills",
+    "todo",
+    "coi",
+    "advisor"
+  ],
+  "files": [
+    "NOTICE",
+    "lib/",
+    "scripts/",
+    "skills/",
+    "vendor/",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime"
+      ],
+      "platform": "web"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.3.0-rc.1",
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.1"
+  }
+}

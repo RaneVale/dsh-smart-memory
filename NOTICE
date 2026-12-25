@@ -1,0 +1,23 @@
+dsh Smart Memory (dsh-smart-memory)
+===================================
+
+This repository is a functional replica and rebrand of the community-maintained
+fork at https://github.com/EscapeKarma/dsh-memory-evolve, itself a fork of
+
+    https://github.com/csyangwen/dsh-memory-evolve
+
+The original project is licensed under the MIT License; its copyright notice
+("Copyright (c) 2026 dsh-external") is kept verbatim as the first copyright
+line of the LICENSE file, as the MIT License requires.
+
+This fork adds maintenance work (security fixes, Windows support, CI, tests,
+documentation) by EscapeKarma and the contributors listed in the git history
+and in README.md.
+
+The fork note lives in this NOTICE file rather than inside LICENSE so that
+license-detection tools (GitHub's licensee, npm, SPDX scanners) keep
+recognizing the project as MIT: they parse LICENSE as the verbatim license
+text, and any inserted prose makes it "not identifiable".
+
+Upstream community contributions merged into this fork keep their original
+authorship in the git history (merged with `git cherry-pick -x`).
