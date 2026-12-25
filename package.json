@@ -1,6 +1,6 @@
 {
   "name": "dsh-smart-memory",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "displayName": "dsh Smart Memory",
   "description": "dsh Smart Memory: full-featured long-term memory and self-evolution host plugin for DeepSeek Harness (five memory tracks, skills, todos, COI dispatch, broadcast, session search, prompts, scratch, sync, canvas, bookmarks, advisor, settings UI). Zero runtime dependencies.",
   "type": "module",

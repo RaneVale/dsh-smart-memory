@@ -3,7 +3,7 @@
 `dsh Smart Memory` 是 `EscapeKarma/dsh-memory-evolve`（上游 `csyangwen/dsh-memory-evolve`）的**完整功能复刻**与品牌化版本：技术标识统一为 `dsh-smart-memory`，显示名称为 `dsh Smart Memory`，面向 **DeepSeek Harness（DSH）0.3.0-rc.1 及以上版本**。
 
 - npm 包名 / 插件 ID / 仓库名：`dsh-smart-memory`
-- 当前版本：`V1.0.0`（`package.json` 中为 `1.0.0`）
+- 当前版本：`V1.0.1`（`package.json` 中为 `1.0.1`）
 - 兼容：`engines.dsh: >=0.3.0-rc.1`，Node.js >= 20
 - 形态：DSH Host bundle + Web client bundle（`lib/client.js`），`dsh.bundle.patch` → `cordis.patch.yml`，`dsh plugin add` 后 host 自动注册，**无需手动 insert**
 - 依赖：宿主侧仅 Node.js 内置模块，浏览器侧仅 DSH 提供模块；**零运行时依赖**（`esbuild` 仅作 devDependency 用于构建 `lib/client.js`）
@@ -17,10 +17,10 @@
 # 方式一：直接从公开仓库安装
 dsh plugin --profile <your-profile> add github:RaneVale/dsh-smart-memory
 
-# 方式二：下载源码压缩包（V1.0.0）后本地安装
+# 方式二：下载源码压缩包（V1.0.1）后本地安装
 curl -L -o dsh-smart-memory.zip \
-  https://github.com/RaneVale/dsh-smart-memory/archive/refs/tags/V1.0.0.zip
-unzip dsh-smart-memory.zip && mv dsh-smart-memory-1.0.0 dsh-smart-memory
+  https://github.com/RaneVale/dsh-smart-memory/archive/refs/tags/V1.0.1.zip
+unzip dsh-smart-memory.zip && mv dsh-smart-memory-1.0.1 dsh-smart-memory
 dsh plugin --profile <your-profile> add ./dsh-smart-memory
 
 # 方式三：克隆后本地安装
@@ -131,7 +131,7 @@ npm run check && npm test
 {
   "format": "dsh-smart-memory-export",
   "pluginId": "dsh-smart-memory",
-  "version": "V1.0.0",
+  "version": "V1.0.1",
   "exportedAt": "2026-12-25T10:00:00.000Z",
   "files": { "MEMORY.md": "...", "USER.md": "...", "index.md": "..." }
 }
@@ -152,6 +152,11 @@ npm run check && npm test
 - 小改动只改第三位：`V1.0.0 → V1.0.1`；大改动改第二位、第三位归零：`V1.0.0 → V1.1.0`；未明确要求不改第一位
 - 每次版本变更同步更新：`package.json` 的 `version`、本 README 的版本说明、Git tag（如 `V1.0.0`）
 - 提交信息注明版本号，例如：`feat: initial dsh-smart-memory V1.0.0 (full replica of dsh-memory-evolve)`
+
+### 版本记录
+
+- **`V1.0.1`**：修复统一功能开关不生效。`features.<开关> = false` 现在会在启动时与运行时都写入对应模块的底层开关（工具注销、路由移除、后台任务停止），15 个开关全部生效；同时修复 `memory_refresh` 提示文案里版本号重复 `VV1.0.0` 的问题。
+- **`V1.0.0`**：首个公开版本，复刻 `EscapeKarma/dsh-memory-evolve` 全部 15 项功能，全部默认开启，新增设置页统一功能开关、`memory` 工具扩展动作（`merge` / `recall` / `export` / `import` / `unarchive` / `markSuperseded` / 敏感词拦截 + `force`）与「临时信息」便签。
 
 ## 归属与许可证
 
