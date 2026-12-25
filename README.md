@@ -45,10 +45,12 @@ dsh plugin --profile <your-profile> add ./dsh-smart-memory
 **A. 官方「Custom plugin indexes」Discover（推荐）**
 
 1. 打开 DSH Web UI → **Plugins** → 在 **Experimental plugins** 中开启 **Custom plugin indexes**（开启后 Plugins 页出现 **Discover** 标签）。
-2. 进入 **Discover** → **Add index source**，填入本插件的索引地址（任一）：
+2. 进入 **Discover** → **Add index source**，填入本插件的索引地址（两处等价，任选其一）：
    - `https://cdn.jsdelivr.net/gh/RaneVale/dsh-smart-memory@main/market/index.json`
-   - `https://raw.githubusercontent.com/RaneVale/dsh-smart-memory/main/market/index.json`
+   - `https://ranevale.github.io/dsh-smart-memory/market/index.json`（GitHub Pages 镜像）
 3. 在 Discover 搜索 `dsh Smart Memory`（或 `smart memory`、`memory`），打开卡片 → **Install** → 确认版本与来源（Git 仓库 + 固定 commit）→ 自动完成 `dsh plugin add`。
+
+索引文件由 `@deepseek-ai/dsh-plugin-market-index` 官方校验器验证通过（`npm run validate:market`），格式为 format 1，版本来源为固定 commit 的 `git` 源（`git+https://github.com/RaneVale/dsh-smart-memory.git#<commit>`）。
 
 **B. 社区插件市场插件（自动收录 `dsh-plugin` topic）**
 
@@ -62,7 +64,7 @@ dsh plugin --profile web add github:AwesomeHou/dsh-plugin-marketplace
 
 **C. 目录站点**
 
-仓库已同步收录到 `deepseekplugin.org` 等目录站，可在其站内搜索 `dsh Smart Memory` 或直接访问 `https://deepseekplugin.org/plugins/RaneVale/dsh-smart-memory`。
+仓库已提交到 `deepseekplugin.org` 插件目录（提交接口返回 `state: published`），可在站内搜索 `dsh Smart Memory` 或 `RaneVale/dsh-smart-memory` 找到；`dshbazaar.io` 等按 `dsh-plugin` topic 每日扫描的目录会在下一次扫描后自动出现。
 
 > **npm 说明**：npm 上的 `dsh-smart-memory` 包名已被第三方作者占用（非本项目），因此本项目**不发布 npm 包**，市场与目录统一使用 GitHub 源（索引中为固定 commit 的 `git` 源）。仓库已提交预构建的 `lib/client.js`，从 Git 源安装**不需要** `allowBuilds` 构建许可，装完即用。
 >
@@ -192,6 +194,7 @@ npm run check && npm test
 - 小改动只改第三位：`V1.0.0 → V1.0.1`；大改动改第二位、第三位归零：`V1.0.0 → V1.1.0`；未明确要求不改第一位
 - 每次版本变更同步更新：`package.json` 的 `version`、本 README 的版本说明、Git tag（如 `V1.0.0`）
 - 提交信息注明版本号，例如：`feat: initial dsh-smart-memory V1.0.0 (full replica of dsh-memory-evolve)`
+- 发布新版本时同步市场索引：先提交代码拿到 commit SHA，再执行 `node scripts/update-market-index.mjs --commit <SHA>` 追加版本条目，运行 `npm run validate:market` 校验后提交 `market/index.json`，并打同名 tag（`Vx.x.x`）。
 
 ### 版本记录
 
