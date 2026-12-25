@@ -64,7 +64,7 @@ dsh plugin --profile web add github:AwesomeHou/dsh-plugin-marketplace
 
 **C. 目录站点**
 
-仓库已提交到 `deepseekplugin.org` 插件目录（提交接口返回 `state: published`），可在站内搜索 `dsh Smart Memory` 或 `RaneVale/dsh-smart-memory` 找到；`dshbazaar.io` 等按 `dsh-plugin` topic 每日扫描的目录会在下一次扫描后自动出现。
+仓库已提交到 `deepseekplugin.org` 插件目录并被接受（提交接口返回 `state: published`），该站索引刷新后可在站内搜索 `dsh Smart Memory` 或 `RaneVale/dsh-smart-memory` 找到；`dshbazaar.io` 等按 `dsh-plugin` topic 每日扫描的目录会在下一次扫描后自动出现。
 
 > **npm 说明**：npm 上的 `dsh-smart-memory` 包名已被第三方作者占用（非本项目），因此本项目**不发布 npm 包**，市场与目录统一使用 GitHub 源（索引中为固定 commit 的 `git` 源）。仓库已提交预构建的 `lib/client.js`，从 Git 源安装**不需要** `allowBuilds` 构建许可，装完即用。
 >
