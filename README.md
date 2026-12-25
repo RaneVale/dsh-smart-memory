@@ -11,12 +11,20 @@
 
 ## 安装
 
+仓库已公开（public），任何人都可以直接下载或克隆安装，无需 GitHub 认证。
+
 ```bash
-# GitHub 私有仓库（需本机 GitHub 认证）
+# 方式一：直接从公开仓库安装
 dsh plugin --profile <your-profile> add github:RaneVale/dsh-smart-memory
 
-# 或从本地克隆目录安装
-git clone git@github.com:RaneVale/dsh-smart-memory.git
+# 方式二：下载源码压缩包（V1.0.0）后本地安装
+curl -L -o dsh-smart-memory.zip \
+  https://github.com/RaneVale/dsh-smart-memory/archive/refs/tags/V1.0.0.zip
+unzip dsh-smart-memory.zip && mv dsh-smart-memory-1.0.0 dsh-smart-memory
+dsh plugin --profile <your-profile> add ./dsh-smart-memory
+
+# 方式三：克隆后本地安装
+git clone https://github.com/RaneVale/dsh-smart-memory.git
 dsh plugin --profile <your-profile> add ./dsh-smart-memory
 ```
 
