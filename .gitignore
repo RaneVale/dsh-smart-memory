@@ -12,7 +12,7 @@ lib.bak-*/
 memories/
 **/memories/
 *.export.json
-.dsh-smart-memory-backups/
+.dsh-smart-memory-plus-backups/
 
 # Logs
 logs/
