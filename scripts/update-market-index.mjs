@@ -47,17 +47,17 @@ const versions = [
   {
     version: pkg.version,
     publishTimestamp: timestamp,
-    source: { type: 'git', url: 'https://github.com/RaneVale/dsh-smart-memory', commit },
+    source: { type: 'git', url: 'https://github.com/RaneVale/dsh-smart-memory-plus', commit },
     engines: { dsh: pkg.engines.dsh },
   },
 ].sort((left, right) => (left.version < right.version ? 1 : left.version > right.version ? -1 : 0))
 
 const index = {
   format: 1,
-  title: { en: 'dsh Smart Memory', zh: 'dsh Smart Memory' },
+  title: { en: 'dsh Smart Memory Plus', zh: 'dsh Smart Memory Plus' },
   description: {
-    en: 'Official plugin index for dsh Smart Memory — growing long-term memory and self-evolution host plugin for DeepSeek Harness.',
-    zh: 'dsh Smart Memory 官方插件索引 —— 面向 DeepSeek Harness 的成长型长期记忆与自我进化 host 插件。',
+    en: 'Official plugin index for dsh Smart Memory Plus — growing long-term memory and self-evolution host plugin for DeepSeek Harness.',
+    zh: 'dsh Smart Memory Plus 官方插件索引 —— 面向 DeepSeek Harness 的成长型长期记忆与自我进化 host 插件。',
   },
   metadata: {
     categories: {
@@ -73,7 +73,7 @@ const index = {
   plugins: [
     {
       name: pkg.name,
-      title: { en: 'dsh Smart Memory', zh: 'dsh Smart Memory' },
+      title: { en: 'dsh Smart Memory Plus', zh: 'dsh Smart Memory Plus' },
       description: {
         en: 'Growing long-term memory and self-evolution for DeepSeek Harness: five memory tracks, skill evolution, four-track todos, COI dispatch, session broadcast/search/advisor, prompts, scratch notes, git sync, infinite canvas, bookmarks and a full settings UI. All 15 features on by default, each switchable.',
         zh: '面向 DeepSeek Harness 的成长型长期记忆与自我进化插件：五轨记忆、技能进化、四轨待办、COI 调度、会话广播/搜索/评审、提示词、临时便签、记忆同步、无限画板、书签与完整设置页。15 项功能全部默认开启，可逐个关闭。',
@@ -81,7 +81,7 @@ const index = {
       icon,
       author: typeof pkg.author === 'string' ? pkg.author : pkg.author?.name ?? 'RaneVale',
       homepage: pkg.homepage,
-      repository: { url: 'https://github.com/RaneVale/dsh-smart-memory' },
+      repository: { url: 'https://github.com/RaneVale/dsh-smart-memory-plus' },
       metadata: {
         category: 'memory',
         keywords: pkg.keywords ?? [],

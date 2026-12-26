@@ -357,8 +357,8 @@ export function BookmarksView(props: ConvViewProps & BookmarksViewProps): JSX.El
   // 星标创建/删除后即时刷新列表。
   useEffect(() => {
     const onChange = (): void => load()
-    window.addEventListener('dsh-smart-memory:bookmarks-change', onChange)
-    return () => window.removeEventListener('dsh-smart-memory:bookmarks-change', onChange)
+    window.addEventListener('dsh-smart-memory-plus:bookmarks-change', onChange)
+    return () => window.removeEventListener('dsh-smart-memory-plus:bookmarks-change', onChange)
   }, [load])
 
   const sourceById = useMemo(() => {

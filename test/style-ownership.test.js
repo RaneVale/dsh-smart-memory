@@ -53,7 +53,7 @@ test('样式归属：归属键是包名（v0.7.0 起为 scoped 名），旧键�
     src.includes(`export const STYLE_OWNER = '${pkg.name}'`),
     `归属键必须等于包名（当前 ${pkg.name}）`,
   )
-  assert.match(src, /LEGACY_OWNERS[^\n]*'dsh-smart-memory'/, '旧键必须留在 LEGACY_OWNERS 里以便迁回')
+  assert.match(src, /LEGACY_OWNERS[^\n]*'dsh-smart-memory-plus'/, '旧键必须留在 LEGACY_OWNERS 里以便迁回')
   assert.match(src, /ownedByUs\(/, '归属判断必须走 ownedByUs（兼容旧键）')
 })
 
@@ -62,6 +62,6 @@ test('样式归属：构建产物同样带归属（源码改了必须重建 bund
   assert.ok(bundle.includes('data-plugin'), '客户端产物里应出现 data-plugin 归属逻辑')
   const created = count(bundle, 'createElement("style")')
   assert.ok(created > 0, '产物里应能数到样式注入点')
-  const owners = count(bundle, 'dsh-smart-memory')
+  const owners = count(bundle, 'dsh-smart-memory-plus')
   assert.ok(owners >= created, `产物里注入点 ${created} 处，归属标记只出现 ${owners} 次（可能忘了 node scripts/build.mjs）`)
 })

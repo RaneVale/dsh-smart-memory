@@ -9,7 +9,7 @@ import { useEffect, useMemo, useSyncExternalStore } from 'react'
 import { tr } from './advisor-locale.ts'
 
 /** index.ts 将 DSH 的 connection/reset 桥接为这个浏览器事件。 */
-export const ADVISOR_CONNECTION_RESET_EVENT = 'dsh-smart-memory:advisor-connection-reset'
+export const ADVISOR_CONNECTION_RESET_EVENT = 'dsh-smart-memory-plus:advisor-connection-reset'
 
 const API = '/smart-memory/api/advisor'
 

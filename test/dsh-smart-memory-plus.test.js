@@ -1,5 +1,5 @@
 /**
- * dsh Smart Memory (dsh-smart-memory) V1.0.2 — acceptance smoke tests.
+ * dsh Smart Memory Plus (dsh-smart-memory-plus) V1.1.0 — acceptance smoke tests.
  * Covers bundle contract, 15 default-ON feature switches, unified switch
  * projection, memory tool extensions, security guards, and client bundle.
  */
@@ -15,31 +15,35 @@ import { checkSensitive } from '../lib/memory-extra.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
-describe('dsh Smart Memory V1.0.2 acceptance', () => {
+describe('dsh Smart Memory Plus V1.1.0 acceptance', () => {
   it('declares the bundle contract, version, client bundle and rebranded identifiers', () => {
     const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
-    assert.equal(pkg.name, 'dsh-smart-memory');
-    assert.equal(pkg.version, '1.0.2');
-    assert.equal(pkg.displayName, 'dsh Smart Memory');
+    assert.equal(pkg.name, 'dsh-smart-memory-plus');
+    assert.equal(pkg.version, '1.1.0');
+    assert.equal(pkg.displayName, 'dsh Smart Memory Plus');
     assert.equal(pkg.dsh.bundle.patch, './cordis.patch.yml');
     assert.equal(pkg.dsh.client.platform, 'web');
     assert.equal(pkg.dependencies, undefined);
     assert.match(pkg.engines.dsh, /0\.3\.0-rc\.1/);
-    assert.equal(name, 'dsh-smart-memory');
+    assert.equal(name, 'dsh-smart-memory-plus');
 
     const patch = readFileSync(join(ROOT, pkg.dsh.bundle.patch), 'utf8');
-    assert.match(patch, /id:\s*dsh-smart-memory/);
-    assert.match(patch, /name:\s*'dsh-smart-memory'/);
+    assert.match(patch, /id:\s*dsh-smart-memory-plus/);
+    assert.match(patch, /name:\s*'dsh-smart-memory-plus'/);
 
     const client = readFileSync(join(ROOT, 'lib/client.js'), 'utf8');
-    assert.match(client, /window\.__ModuleLoader__\.load\(\{ id: "dsh-smart-memory"/);
+    assert.match(client, /window\.__ModuleLoader__\.load\(\{ id: "dsh-smart-memory-plus"/);
     assert.match(client, /panel\.config\.features\.fiveTrackMemory/);
     assert.match(client, /scratch-hub/);
 
     const readme = readFileSync(join(ROOT, 'README.md'), 'utf8');
-    assert.ok(readme.startsWith('# dsh Smart Memory'));
-    assert.match(readme, /V1\.0\.1/);
+    assert.ok(readme.startsWith('# dsh Smart Memory Plus'));
+    assert.match(readme, /V1\.1\.0/);
     assert.doesNotMatch(readme, /@escapekarma49/);
+
+    const market = JSON.parse(readFileSync(join(ROOT, 'market/index.json'), 'utf8'));
+    assert.equal(market.plugins[0].name, 'dsh-smart-memory-plus');
+    assert.equal(market.plugins[0].versions[0].version, '1.1.0');
   });
 
   it('enables all 15 features by default and maps unified switches immediately', () => {
@@ -66,7 +70,7 @@ describe('dsh Smart Memory V1.0.2 acceptance', () => {
     validateRuntimePatch('features', { coiDispatch: false });
     assert.throws(() => validateRuntimePatch('features', { unknownFeature: false }));
     assert.throws(() => validateRuntimePatch('features', { coiDispatch: 'false' }));
-    const tmp = mkdtempSync(join(tmpdir(), 'dsh-smart-memory-cfg-'));
+    const tmp = mkdtempSync(join(tmpdir(), 'dsh-smart-memory-plus-cfg-'));
     try {
       const cfg = resolveConfig({ memoryDir: tmp });
       assert.equal(cfg.features.fiveTrackMemory, true);
@@ -119,7 +123,7 @@ describe('dsh Smart Memory V1.0.2 acceptance', () => {
       get: (k) => services[k] ?? (k === 'settings' ? { get: (ns) => (ns === 'locale' ? { preference: 'zh' } : undefined) } : undefined),
       logger: { warn: () => {}, info: () => {}, error: () => {} },
     }
-    const dir = mkdtempSync(join(tmpdir(), 'dsh-smart-memory-apply-'))
+    const dir = mkdtempSync(join(tmpdir(), 'dsh-smart-memory-plus-apply-'))
     try {
       const off = Object.fromEntries(FEATURE_KEYS.map((k) => [k, false]))
       apply(ctx, { memoryDir: dir, skillDir: join(dir, 'skills'), features: { ...DEFAULTS.features, ...off } })

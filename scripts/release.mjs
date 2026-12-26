@@ -37,7 +37,7 @@ function resolveGh() {
 }
 
 const GH_BIN = resolveGh()
-const REPO = process.env.GH_PUSH_REPO ?? 'RaneVale/dsh-smart-memory'
+const REPO = process.env.GH_PUSH_REPO ?? 'RaneVale/dsh-smart-memory-plus'
 const WAIT_TAG_EVENT_MS = 45_000
 
 // 本仓库的约定：不写全局 git 配置，commit/tag 的身份一律走环境变量
@@ -133,7 +133,7 @@ async function main() {
   const view = gh(['release', 'view', tag, '--repo', REPO, '--json', 'tagName,isPrerelease,assets'])
   const info = JSON.parse(view)
   const names = info.assets.map((a) => a.name)
-  const expected = [`dsh-smart-memory-${tag.replace(/^v/, '')}.tgz`, 'dsh-smart-memory.tgz']
+  const expected = [`dsh-smart-memory-plus-${tag.replace(/^v/, '')}.tgz`, 'dsh-smart-memory-plus.tgz']
   const missing = expected.filter((n) => !names.includes(n))
   if (missing.length) {
     console.error(`✗ Release 缺少资产：${missing.join(', ')}（现有：${names.join(', ')}）`)

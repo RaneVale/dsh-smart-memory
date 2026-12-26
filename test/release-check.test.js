@@ -1,5 +1,5 @@
 /**
- * dsh-smart-memory — 发布版本只读检查测试（lib/release-check.js）。
+ * dsh-smart-memory-plus — 发布版本只读检查测试（lib/release-check.js）。
  *
  * 这个模块存在的唯一理由：包安装（没有 .git）的用户也要知道「有没有新版」。
  * 因此测试重点不是解析细节，而是四条安全边界：

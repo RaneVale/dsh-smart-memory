@@ -27,9 +27,9 @@ const repoRoot = path.resolve(here, '..');
 
 // 只影响被 spawn 的测试子进程；测试里的 commit 用这个名字不会有副作用。
 const TEST_GIT_ENV = {
-  GIT_AUTHOR_NAME: 'dsh-smart-memory tests',
+  GIT_AUTHOR_NAME: 'dsh-smart-memory-plus tests',
   GIT_AUTHOR_EMAIL: 'tests@example.invalid',
-  GIT_COMMITTER_NAME: 'dsh-smart-memory tests',
+  GIT_COMMITTER_NAME: 'dsh-smart-memory-plus tests',
   GIT_COMMITTER_EMAIL: 'tests@example.invalid',
   // 让测试仓库的初始分支固定为 main：多处用例会 `git init` 后直接 push main。
   GIT_CONFIG_COUNT: '1',

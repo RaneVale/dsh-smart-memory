@@ -1,5 +1,5 @@
 /**
- * dsh-smart-memory — client entry.
+ * dsh-smart-memory-plus — client entry.
  *
  * Registers three session tabs ('conversation.view') — the ONLY
  * memory-management surface (the former settings-panel section was
@@ -298,7 +298,7 @@ export const zh = {
   'version.restart.title': '等待重启',
   'version.restart.hint': '新版本代码已写入磁盘，请先重启 dsh web，再刷新浏览器（仅刷新页面不会加载新代码）。',
   'version.releaseNotes': '发布说明',
-  'version.unsupported.hint': '当前安装方式不支持自动检测（需要 git clone 安装）。请用 `git clone https://github.com/RaneVale/dsh-smart-memory.git` 重新安装后使用。',
+  'version.unsupported.hint': '当前安装方式不支持自动检测（需要 git clone 安装）。请用 `git clone https://github.com/RaneVale/dsh-smart-memory-plus.git` 重新安装后使用。',
   // —— v0.4.0：按安装形态分流（源码安装可一键更新；包安装交给市场/命令）——
   'version.installKind': '安装方式',
   'version.installKind.source': 'git clone（源码安装）',
@@ -1233,7 +1233,7 @@ export const en: Record<MemoryEvolveKey, string> = {
   'version.restart.title': 'Restart required',
   'version.restart.hint': 'New code is on disk. Restart dsh web first, then refresh the browser (a page refresh alone will not load the new code).',
   'version.releaseNotes': 'Release notes',
-  'version.unsupported.hint': 'Auto-check requires a git clone install. Reinstall with `git clone https://github.com/RaneVale/dsh-smart-memory.git` to enable it.',
+  'version.unsupported.hint': 'Auto-check requires a git clone install. Reinstall with `git clone https://github.com/RaneVale/dsh-smart-memory-plus.git` to enable it.',
   // —— v0.4.0: split by install kind (clone = in-place update, package = market/CLI) ——
   'version.installKind': 'Installed as',
   'version.installKind.source': 'git clone (source install)',
@@ -2444,8 +2444,8 @@ export function apply(ctx: Context): void {
       // this event after a mutation — re-poll immediately so the red-dot
       // label updates without waiting for the next 30s poll.
       const onTabChanged = (): void => pollBadge()
-      window.addEventListener('dsh-smart-memory:badge-change', onTabChanged)
-      ctx.effect(() => () => window.removeEventListener('dsh-smart-memory:badge-change', onTabChanged), 'smart-memory: memory tab badge listener')
+      window.addEventListener('dsh-smart-memory-plus:badge-change', onTabChanged)
+      ctx.effect(() => () => window.removeEventListener('dsh-smart-memory-plus:badge-change', onTabChanged), 'smart-memory: memory tab badge listener')
       // memoryTabEnabled is a read-only field of /api/config (default true;
       // only config.yaml can turn it off — deliberately NOT a runtime key).
       if (data.config?.memoryTabEnabled !== true) {
@@ -2536,8 +2536,8 @@ export function apply(ctx: Context): void {
       ctx.effect(() => () => clearInterval(coiTimer), 'smart-memory: coi tab badge poller')
       // 派发任务/任务状态变化后（CoIView 触发 badge-change）立即重查红点。
       const onCoiBadgeChange = (): void => pollCoiRunning()
-      window.addEventListener('dsh-smart-memory:badge-change', onCoiBadgeChange)
-      ctx.effect(() => () => window.removeEventListener('dsh-smart-memory:badge-change', onCoiBadgeChange), 'smart-memory: coi tab badge listener')
+      window.addEventListener('dsh-smart-memory-plus:badge-change', onCoiBadgeChange)
+      ctx.effect(() => () => window.removeEventListener('dsh-smart-memory-plus:badge-change', onCoiBadgeChange), 'smart-memory: coi tab badge listener')
     })
     .catch(() => { /* COI 未启用：Tab 保持隐藏 */ })
   ctx.effect(() => () => {
@@ -2733,8 +2733,8 @@ export function apply(ctx: Context): void {
       const promptBadgeTimer = setInterval(pollPromptBadge, BADGE_POLL_MS)
       ctx.effect(() => () => clearInterval(promptBadgeTimer), 'smart-memory: prompt tab badge poller')
       const onPromptBadgeChange = (): void => pollPromptBadge()
-      window.addEventListener('dsh-smart-memory:badge-change', onPromptBadgeChange)
-      ctx.effect(() => () => window.removeEventListener('dsh-smart-memory:badge-change', onPromptBadgeChange), 'smart-memory: prompt tab badge listener')
+      window.addEventListener('dsh-smart-memory-plus:badge-change', onPromptBadgeChange)
+      ctx.effect(() => () => window.removeEventListener('dsh-smart-memory-plus:badge-change', onPromptBadgeChange), 'smart-memory: prompt tab badge listener')
     })
     .catch(() => { /* host 端不可用：Tab 保持隐藏 */ })
   ctx.effect(() => () => {

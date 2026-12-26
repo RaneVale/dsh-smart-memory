@@ -14,16 +14,16 @@
  *
  * 归属键必须等于**包名**（client 模块 specifier 去掉 `/client` 后缀后的
  * ownerId），因为账本用的 ownerId 就是它。Loader 条目 id 仍固定为
- * `dsh-smart-memory`，改名不影响 profile 里的条目。
+ * `dsh-smart-memory-plus`，改名不影响 profile 里的条目。
  */
-export const STYLE_OWNER = 'dsh-smart-memory'
+export const STYLE_OWNER = 'dsh-smart-memory-plus'
 
 /**
  * 历史归属键。v0.7.0 把包名改成 scoped 之前，注入的标签写的是这个值；
  * 重新注入时顺手把它们改成新键（否则旧标签既不属于任何 ownerId，也不会被
  * 我们自己回收）。
  */
-const LEGACY_OWNERS: readonly string[] = ['dsh-smart-memory']
+const LEGACY_OWNERS: readonly string[] = ['dsh-smart-memory-plus']
 
 function ownedByUs(current: string | null): boolean {
   return current === STYLE_OWNER || (current !== null && LEGACY_OWNERS.includes(current))

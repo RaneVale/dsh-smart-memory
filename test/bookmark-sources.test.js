@@ -1,5 +1,5 @@
 /**
- * dsh-smart-memory — 全局书签来源解析测试（#16）。
+ * dsh-smart-memory-plus — 全局书签来源解析测试（#16）。
  *
  * 覆盖 src/client/bookmark-sources.ts 纯逻辑：
  *   - 官方 sessions / workspaces 快照的读取与安全降级；
@@ -48,7 +48,7 @@ function serviceCtx() {
 }
 
 test('pathBasename: Windows 与 POSIX 路径末段、空路径', () => {
-  assert.equal(pathBasename('D:\\Downloads\\DSH2\\dsh-smart-memory'), 'dsh-smart-memory')
+  assert.equal(pathBasename('D:\\Downloads\\DSH2\\dsh-smart-memory-plus'), 'dsh-smart-memory-plus')
   assert.equal(pathBasename('D:\\Downloads\\DSH2\\'), 'DSH2')
   assert.equal(pathBasename('/home/me/project/'), 'project')
   assert.equal(pathBasename('plain'), 'plain')

@@ -1,5 +1,5 @@
 /**
- * dsh-smart-memory — 「版本」页三形态静态契约测试。
+ * dsh-smart-memory-plus — 「版本」页三形态静态契约测试。
  *
  * 这个文件守的是「别再退回旧行为」：v0.3.0 之前整页只服务 git clone 用户，
  * 包安装（市场 / `dsh plugin add`）的用户打开就是一句「不支持自动检测（需要
@@ -54,7 +54,7 @@ test('VersionTabView：源码安装仍保留一键更新（开发者路径）', 
 
 test('bundle：lib/client.js 已重建，含新文案与升级命令', () => {
   const built = read('lib/client.js')
-  assert.match(built, /dsh plugin --profile <profile> add github:EscapeKarma\/dsh-smart-memory/)
+  assert.match(built, /dsh plugin --profile <profile> add github:EscapeKarma\/dsh-smart-memory-plus/)
   assert.match(built, /version\.installKind\.package/)
   assert.match(built, /version\.status\.package/)
   assert.match(built, /version\.package\.hint/)

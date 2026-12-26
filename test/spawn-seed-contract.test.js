@@ -16,7 +16,7 @@ const here = dirname(fileURLToPath(import.meta.url))
 const read = (relative) => readFileSync(join(here, '..', relative), 'utf8')
 
 const targets = [
-  { label: 'dsh-smart-memory/lib/session-orch.js', path: '../lib/session-orch.js' },
+  { label: 'dsh-smart-memory-plus/lib/session-orch.js', path: '../lib/session-orch.js' },
   // dsh-agents 是 DSH 宿源码树里的兄弟检出；发行版 DSH（app.asar 打包）没有
   // 源码树，这个 target 只在开发机的 SDK 检出里存在 → 不存在时跳过并说明，
   // 不能让整个测试文件因为「找不到别人的源码」而红。

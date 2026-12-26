@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * memory-consolidate 预扫脚本 — dsh-smart-memory 内置技能 memory-consolidate 的辅助工具。
+ * memory-consolidate 预扫脚本 — dsh-smart-memory-plus 内置技能 memory-consolidate 的辅助工具。
  *
  * 零依赖、只读扫描记忆目录，产出「候选簇」JSON 报告（字面重复 / 相近条目 /
  * 覆盖更新线索 / 冲突线索），供 AI 会话按技能内批准的合并标准逐簇裁决。

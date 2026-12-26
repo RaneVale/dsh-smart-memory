@@ -1,5 +1,5 @@
 /**
- * dsh-smart-memory — 待确认队列的模块级状态容器。
+ * dsh-smart-memory-plus — 待确认队列的模块级状态容器。
  *
  * **为什么需要它**（2026-09-23 排查结论）：会话页 Tab 标题上的待确认红点数字
  * 只能靠「dispose + 重新注册 slot」刷新——DSH 的 `ui-slots` 只给 `register()`

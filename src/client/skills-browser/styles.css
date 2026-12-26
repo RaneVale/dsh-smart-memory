@@ -1086,7 +1086,7 @@
   text-decoration: line-through;
 }
 
-/* ---------- dsh-smart-memory integration ---------- */
+/* ---------- dsh-smart-memory-plus integration ---------- */
 
 /* Inside the session memory tab, cap the height like the other feature
    panels (62vh) so the skill manager never grows the page; the three panes

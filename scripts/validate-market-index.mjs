@@ -15,7 +15,7 @@ const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'))
 const raw = JSON.parse(readFileSync(join(ROOT, 'market', 'index.json'), 'utf8'))
 
 // The canonical URL where the index is served (must stay in sync with README).
-const INDEX_URL = 'https://cdn.jsdelivr.net/gh/RaneVale/dsh-smart-memory@main/market/index.json'
+const INDEX_URL = 'https://cdn.jsdelivr.net/gh/RaneVale/dsh-smart-memory-plus@main/market/index.json'
 
 const failures = []
 const check = (condition, message) => {

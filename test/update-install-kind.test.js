@@ -1,5 +1,5 @@
 /**
- * dsh-smart-memory — 安装形态检测与状态出口测试（lib/update.js）。
+ * dsh-smart-memory-plus — 安装形态检测与状态出口测试（lib/update.js）。
  *
  * 背景：插件有两种安装方式，升级方式完全不同——
  *   - `git clone` 安装：目录里有 .git，插件自带的一键更新可用；
@@ -28,7 +28,7 @@ const realRun = promisify(execFile)
 
 /** 最小 package.json（含 version，供 pluginVersion 断言）。 */
 function writePackage(dir, version = '9.9.9') {
-  writeFileSync(join(dir, 'package.json'), JSON.stringify({ name: 'dsh-smart-memory', version }), 'utf8')
+  writeFileSync(join(dir, 'package.json'), JSON.stringify({ name: 'dsh-smart-memory-plus', version }), 'utf8')
 }
 
 /** 记录每次调用的假 run：把 git 命令映射成固定结果。 */

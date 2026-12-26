@@ -1,5 +1,5 @@
 /**
- * dsh-smart-memory — version tab (settings tab sub-entry).
+ * dsh-smart-memory-plus — version tab (settings tab sub-entry).
  *
  * 「版本」子 Tab：插件版本 / 安装形态 / 可选升级方式（v0.4.0 改造）。
  *
@@ -81,7 +81,7 @@ interface ViewError {
 }
 
 /** 包安装的升级命令（用户复制到终端，或去插件页点「更新」）。 */
-export const UPGRADE_COMMAND = 'dsh plugin --profile <profile> add github:RaneVale/dsh-smart-memory'
+export const UPGRADE_COMMAND = 'dsh plugin --profile <profile> add github:RaneVale/dsh-smart-memory-plus'
 
 /** 刷新当前状态（force 走「检查更新」语义）。 */
 async function fetchStatus(force: boolean): Promise<UpdateState> {
@@ -149,7 +149,7 @@ export function VersionTabView(props: VersionTabTabProps): JSX.Element {
         setState(data)
         // 状态变化（红点 0/1）广播给宿主层：index.ts 的 badge 监听会同步
         // 各 Tab 红点（设置 Tab 的 🔴 由此出现/消失）。
-        window.dispatchEvent(new CustomEvent('dsh-smart-memory:badge-change'))
+        window.dispatchEvent(new CustomEvent('dsh-smart-memory-plus:badge-change'))
       })
       .catch((err: unknown) => setError({ code: 'network', message: err instanceof Error ? err.message : 'network error' }))
       .finally(() => setChecking(false))
@@ -185,7 +185,7 @@ export function VersionTabView(props: VersionTabTabProps): JSX.Element {
           /* 状态刷新失败：保持"更新已完成"呈现，不覆盖为错误 */
         }
         setError(null)
-        window.dispatchEvent(new CustomEvent('dsh-smart-memory:badge-change'))
+        window.dispatchEvent(new CustomEvent('dsh-smart-memory-plus:badge-change'))
       })
       .catch((err: unknown) => setError({ code: 'network', message: err instanceof Error ? err.message : 'network error' }))
       .finally(() => setUpdating(false))

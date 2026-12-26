@@ -1,8 +1,8 @@
 {
-  "name": "dsh-smart-memory",
-  "version": "1.0.2",
-  "displayName": "dsh Smart Memory",
-  "description": "dsh Smart Memory: full-featured long-term memory and self-evolution host plugin for DeepSeek Harness (five memory tracks, skills, todos, COI dispatch, broadcast, session search, prompts, scratch, sync, canvas, bookmarks, advisor, settings UI). Zero runtime dependencies.",
+  "name": "dsh-smart-memory-plus",
+  "version": "1.1.0",
+  "displayName": "dsh Smart Memory Plus",
+  "description": "dsh Smart Memory Plus: full-featured long-term memory and self-evolution host plugin for DeepSeek Harness (five memory tracks, skills, todos, COI dispatch, broadcast, session search, prompts, scratch, sync, canvas, bookmarks, advisor, settings UI). Zero runtime dependencies.",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
@@ -33,9 +33,9 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/RaneVale/dsh-smart-memory.git"
+    "url": "git+https://github.com/RaneVale/dsh-smart-memory-plus.git"
   },
-  "homepage": "https://github.com/RaneVale/dsh-smart-memory#readme",
+  "homepage": "https://github.com/RaneVale/dsh-smart-memory-plus#readme",
   "keywords": [
     "dsh",
     "dsh-plugin",

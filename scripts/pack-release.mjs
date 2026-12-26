@@ -95,7 +95,7 @@ function main() {
   const versioned = join(DIST, `${base}-${version}.tgz`);
   const stable = join(DIST, `${base}.tgz`);
 
-  // 包管理器给 scoped 包起的文件名带 scope（如 escapekarma49-dsh-smart-memory-0.7.0.tgz），
+  // 包管理器给 scoped 包起的文件名带 scope（如 escapekarma49-dsh-smart-memory-plus-0.7.0.tgz），
   // 统一改名成不带 scope 的那种，保证稳定名与历史发版一致。
   const packedName = readdirSync(DIST)
     .filter((f) => f.endsWith(`-${version}.tgz`) && f !== `${base}-${version}.tgz`)

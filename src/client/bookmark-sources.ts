@@ -16,7 +16,7 @@
  *
  * 旧书签没有 sessionTitle / workspaceName 字段，完全兼容（只读旧字段）。
  *
- * @module dsh-smart-memory/client/bookmark-sources
+ * @module dsh-smart-memory-plus/client/bookmark-sources
  */
 
 /** 读取服务的最小上下文形状（cordis ctx.get）。 */

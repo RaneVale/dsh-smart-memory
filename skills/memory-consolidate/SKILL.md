@@ -1,14 +1,14 @@
 ---
 name: memory-consolidate
-x-provider: dsh-smart-memory
+x-provider: dsh-smart-memory-plus
 x-version: 3
-description: "Use when the user asks to consolidate, merge, deduplicate, or reorganize accumulated dsh-smart-memory memories (global long-term memory, user profile, project key facts), or when a periodic memory review should run a full consolidation pass. Covers supersede-keep-newest, similar-entry merging, literal dedup, conflict resolution, project-local archiving, stale-state cleanup, and cross-track relocation, all with archive-based reversibility. 触发场景：用户要求梳理/合并/去重/整理记忆（长期记忆、用户档案、项目 key），记忆条目重复记录、新旧版本并存、表述相近却分散多条，或记忆审查到期需要一次系统性整合归档。"
+description: "Use when the user asks to consolidate, merge, deduplicate, or reorganize accumulated dsh-smart-memory-plus memories (global long-term memory, user profile, project key facts), or when a periodic memory review should run a full consolidation pass. Covers supersede-keep-newest, similar-entry merging, literal dedup, conflict resolution, project-local archiving, stale-state cleanup, and cross-track relocation, all with archive-based reversibility. 触发场景：用户要求梳理/合并/去重/整理记忆（长期记忆、用户档案、项目 key），记忆条目重复记录、新旧版本并存、表述相近却分散多条，或记忆审查到期需要一次系统性整合归档。"
 ---
-<!-- 本技能由 dsh-smart-memory 插件内置提供：源头随插件升级同步，禁用请到「技能管理」Tab -->
+<!-- 本技能由 dsh-smart-memory-plus 插件内置提供：源头随插件升级同步，禁用请到「技能管理」Tab -->
 
 # 记忆合并梳理（memory-consolidate）
 
-让 dsh-smart-memory 的记忆保持「一事一条、最新为准、可溯可逆」：把随时间累积出的
+让 dsh-smart-memory-plus 的记忆保持「一事一条、最新为准、可溯可逆」：把随时间累积出的
 重复条目、新旧并存版本、相近分散表述，按下面**经批准的合并标准**整合归档。
 
 ## 一、适用范围与硬边界
@@ -61,7 +61,7 @@ description: "Use when the user asks to consolidate, merge, deduplicate, or reor
 ### 步骤 1：预扫（优先用脚本）
 
 脚本随本技能目录分发：`scripts/scan_memory.mjs`（与本 SKILL.md 同目录）。先定位技能
-目录（技能工具加载时会给出路径；找不到时在插件安装目录 `node_modules/dsh-smart-memory/
+目录（技能工具加载时会给出路径；找不到时在插件安装目录 `node_modules/dsh-smart-memory-plus/
 skills/memory-consolidate` 与用户技能根 `~/.agents/skills/memory-consolidate` 下找），
 然后只读扫描：
 

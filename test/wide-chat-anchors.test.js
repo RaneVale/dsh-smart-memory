@@ -1,5 +1,5 @@
 /**
- * dsh-smart-memory — 对话区加宽 / 消息气泡加宽的 CSS 锚点回归测试（2026-10-30）。
+ * dsh-smart-memory-plus — 对话区加宽 / 消息气泡加宽的 CSS 锚点回归测试（2026-10-30）。
  *
  * 背景：这两条规则是**纯 CSS**，JS 侧只负责挂 html 属性（wide-chat.ts），
  * 所以锚点选错时**不会有任何报错**——开关状态、html 属性、localStorage

@@ -17,7 +17,7 @@
  * 新宿主走 uiWorkspace；两者都没有时返回 false（调用方据此提示失败，
  * 而不是把异常甩给用户）。
  *
- * @module dsh-smart-memory/client-compat
+ * @module dsh-smart-memory-plus/client-compat
  */
 
 /** 服务读数用的最小上下文形状（只用到 cordis 的 ctx.get）。 */

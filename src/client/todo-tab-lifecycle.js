@@ -1,4 +1,4 @@
-export const RUNTIME_CONFIG_CHANGED = 'dsh-smart-memory:runtime-config-changed'
+export const RUNTIME_CONFIG_CHANGED = 'dsh-smart-memory-plus:runtime-config-changed'
 
 /** Framework-free lifecycle for a conditional conversation tab. */
 export function createTodoTabLifecycle(register) {

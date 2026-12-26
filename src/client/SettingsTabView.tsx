@@ -1,5 +1,5 @@
 /**
- * dsh-smart-memory — global Settings section (`settings.section` entry).
+ * dsh-smart-memory-plus — global Settings section (`settings.section` entry).
  *
  * 「Smart Memory」设置页：挂在 DSH 全局「设置」面板左侧导航栏（`settings.section`），
  * 三个子 Tab——
@@ -110,7 +110,7 @@ export function SettingsTabView(props: Partial<SettingsSectionOwnerProps> & Sett
           onChanged={() => {
             // 配置变更后通知宿主层（index.ts）重查 badge（配置开关变化会影响
             // 各 Tab 的可用性，红点计数不变，但保持事件一致性）。
-            window.dispatchEvent(new CustomEvent('dsh-smart-memory:badge-change'))
+            window.dispatchEvent(new CustomEvent('dsh-smart-memory-plus:badge-change'))
           }}
         />
       )}

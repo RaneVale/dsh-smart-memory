@@ -1,5 +1,5 @@
 /**
- * dsh-smart-memory — 会话书签模块测试。
+ * dsh-smart-memory-plus — 会话书签模块测试。
  *
  * 覆盖：
  *   1. BookmarkStore：创建/同 seq 更新/改名/删除/按会话隔离/原子写；

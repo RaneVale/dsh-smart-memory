@@ -1,5 +1,5 @@
 /**
- * dsh Smart Memory (dsh-smart-memory) V1.0.0
+ * dsh Smart Memory Plus (dsh-smart-memory-plus) V1.0.0
  * Temporary scratch note tab ("临时信息"): short-term free Markdown note
  * persisted at <memoryDir>/scratch.md via /smart-memory/api/scratch.
  */
